@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYNÉ Laboratories — Hexapeptide Renewal Serum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;1,400&family=Jost:wght@300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --stone: #F5F3EF;
+    --noir: #2C2C2A;
+    --ash: #888780;
+    --chalk: #D3D1C7;
+    --linen: #ECEAE4;
+    --body-max: 620px;
+    --head-max: 760px;
+    --section-gap: 120px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--stone);
+    color: var(--noir);
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ─── Typography ─── */
+  h1, h2, h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+  }
+
+  .label {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ash);
+  }
+
+  /* ─── Layout ─── */
+  .section {
+    padding: var(--section-gap) 40px;
+  }
+
+  .section--linen { background: var(--linen); }
+
+  .container { max-width: 1200px; margin: 0 auto; }
+  .body-col   { max-width: var(--body-max); margin: 0 auto; }
+  .head-col   { max-width: var(--head-max); margin: 0 auto; }
+  .centered   { text-align: center; }
+
+  .label + h2, .label + h1 { margin-top: 20px; }
+  h2 + p, h2 + .body-text  { margin-top: 28px; }
+  p + p { margin-top: 20px; }
+
+  /* ─── Two-column split layout (sections 04 / 08 / 10) ─── */
+  .split-layout {
+    display: grid;
+    grid-template-columns: calc(4 * 100% / 12) calc(7 * 100% / 12);
+    column-gap: calc(1 * 100% / 12);
+    max-width: 1100px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .split-layout__meta { padding-top: 4px; }
+  .split-layout__meta h2 { font-size: clamp(26px, 3vw, 40px); margin-top: 16px; }
+  .split-layout__body p + p { margin-top: 20px; }
+
+  /* ─── Buttons ─── */
+  .btn {
+    display: inline-block;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 18px 36px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+    border: 1px solid var(--noir);
+  }
+
+  .btn--primary { background: var(--noir); color: var(--stone); }
+  .btn--primary:hover { background: var(--stone); color: var(--noir); }
+  .btn--secondary { background: var(--stone); color: var(--noir); }
+  .btn--secondary:hover { background: var(--noir); color: var(--stone); }
+
+  .btn-group {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    margin-top: 40px;
+  }
+
+  /* ─── Text link underline animation ─── */
+  a:not(.btn):not(.hero__wordmark):not(.footer__nav a):not(.footer__contact a):not(.footer__bottom a) {
+    position: relative;
+    text-decoration: none;
+  }
+  a:not(.btn):not(.hero__wordmark):not(.footer__nav a):not(.footer__contact a):not(.footer__bottom a)::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 300ms ease;
+  }
+  a:not(.btn):not(.hero__wordmark):not(.footer__nav a):not(.footer__contact a):not(.footer__bottom a):hover::after {
+    transform: scaleX(1);
+  }
+
+  /* ─── Footer link hover (colour only, no underline animation) ─── */
+  .footer__nav a,
+  .footer__contact a,
+  .footer__bottom a {
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+
+  /* ─── Hairline ─── */
+  .rule {
+    border: none;
+    border-top: 1px solid var(--chalk);
+    margin: 0;
+  }
+
+  /* ─── Pull quote ─── */
+  .pull-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.45;
+    color: var(--noir);
+    margin: 40px auto;
+    max-width: var(--body-max);
+    text-align: center;
+  }
+
+  .split-layout .pull-quote {
+    text-align: left;
+    margin-left: 0;
+  }
+
+  /* ─── Image placeholders ─── */
+  .img-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--chalk);
+    background: transparent;
+  }
+
+  .img-placeholder__text {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--ash);
+    text-align: center;
+    padding: 24px;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* ─── Scroll fade-in ─── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 600ms ease, transform 600ms ease;
+  }
+
+  .fade-in.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ════════════════════════════════════════
+     SECTION 01 — HERO
+  ════════════════════════════════════════ */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 0 40px;
+    gap: 60px;
+  }
+
+  .hero__wordmark {
+    position: absolute;
+    top: 36px;
+    left: 40px;
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--noir);
+    text-decoration: none;
+  }
+
+  .hero__content { max-width: 580px; }
+
+  .hero__headline {
+    font-size: clamp(42px, 5vw, 64px);
+    margin-top: 24px;
+    letter-spacing: 0.03em;
+  }
+
+  .hero__subline {
+    font-size: 17px;
+    color: var(--ash);
+    margin-top: 24px;
+    max-width: 480px;
+    line-height: 1.7;
+  }
+
+  .hero__anchor {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 16px;
+    color: var(--noir);
+    margin-top: 28px;
+    max-width: 480px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero__image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+  }
+
+  /* ════════════════════════════════════════
+     SECTION 03 — COMPARISON TABLE
+  ════════════════════════════════════════ */
+  .comparison-table {
+    width: 100%;
+    max-width: var(--head-max);
+    margin: 40px auto 0;
+    border-collapse: collapse;
+  }
+
+  .comparison-table th {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ash);
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--chalk);
+    text-align: left;
+  }
+
+  .comparison-table td {
+    padding: 24px;
+    border-bottom: 1px solid var(--chalk);
+    vertical-align: top;
+    font-size: 16px;
+  }
+
+  .comparison-table td:first-child {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 20px;
+    width: 35%;
+    white-space: nowrap;
+  }
+
+  .interlude {
+    max-width: 620px;
+    margin: 0 auto;
+    padding: 40px;
+    text-align: center;
+  }
+
+  .interlude p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.55;
+    color: var(--noir);
+    letter-spacing: 0.02em;
+  }
+
+  .closing-line {
+    text-align: center;
+    color: var(--ash);
+    font-size: 15px;
+    margin-top: 36px;
+    max-width: var(--body-max);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* ════════════════════════════════════════
+     SECTION 05 — THE FORMULA GRID
+  ════════════════════════════════════════ */
+  .formula-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    max-width: var(--head-max);
+    margin: 48px auto 0;
+    border-top: 1px solid var(--chalk);
+    border-left: 1px solid var(--chalk);
+  }
+
+  .formula-item {
+    padding: 32px 28px;
+    border-right: 1px solid var(--chalk);
+    border-bottom: 1px solid var(--chalk);
+  }
+
+  .formula-item__name {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 20px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .formula-item__desc {
+    font-size: 15px;
+    color: var(--ash);
+    line-height: 1.6;
+  }
+
+  /* ════════════════════════════════════════
+     SECTION 06 — HOW TO USE
+  ════════════════════════════════════════ */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    max-width: var(--head-max);
+    margin: 48px auto 0;
+    border-top: 1px solid var(--chalk);
+  }
+
+  .step {
+    padding: 40px 32px 40px 0;
+    border-bottom: 1px solid var(--chalk);
+  }
+
+  .step:not(:last-child) {
+    border-right: 1px solid var(--chalk);
+    padding-right: 40px;
+  }
+
+  .step:not(:first-child) { padding-left: 40px; }
+
+  .step__number {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 36px;
+    color: var(--ash);
+    display: block;
+    margin-bottom: 16px;
+    letter-spacing: 0.04em;
+  }
+
+  .step__text { font-size: 16px; line-height: 1.7; }
+
+  /* ════════════════════════════════════════
+     SECTION 07 — SAFETY
+  ════════════════════════════════════════ */
+  .no-list {
+    list-style: none;
+    margin: 24px auto 0;
+    max-width: var(--body-max);
+  }
+
+  .no-list li {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--chalk);
+    font-size: 16px;
+  }
+
+  /* ════════════════════════════════════════
+     SECTION 08 — TIMELINE
+  ════════════════════════════════════════ */
+  .timeline { margin-top: 0; }
+
+  .timeline__item {
+    padding: 28px 0;
+    border-top: 1px solid var(--chalk);
+  }
+
+  .timeline__period {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ash);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  /* ════════════════════════════════════════
+     SECTION 09 — TESTIMONIALS
+  ════════════════════════════════════════ */
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+    max-width: 1080px;
+    margin: 48px auto 0;
+  }
+
+  .testimonial {
+    padding: 0 40px 0 0;
+    border-right: 1px solid var(--chalk);
+  }
+
+  .testimonial:last-child {
+    padding-right: 0;
+    padding-left: 40px;
+    border-right: none;
+  }
+
+  .testimonial:not(:first-child):not(:last-child) { padding: 0 40px; }
+
+  .testimonial__quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 21px;
+    line-height: 1.5;
+    display: block;
+    margin-bottom: 20px;
+  }
+
+  .testimonial__attr {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--ash);
+  }
+
+  .testimonials__heading {
+    font-size: clamp(26px, 3vw, 40px);
+    margin-top: 20px;
+  }
+
+  .testimonials__note {
+    font-size: 13px;
+    color: var(--ash);
+    margin-top: 16px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+
+  .testimonial__timing {
+    display: block;
+    margin-top: 8px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ash);
+    font-family: 'Jost', sans-serif;
+  }
+
+  .founder__portrait {
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 4 / 5;
+    margin-bottom: 32px;
+  }
+
+  .founder__signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--ash);
+    margin-top: 24px;
+  }
+
+  /* ════════════════════════════════════════
+     SECTION 11 — PURCHASE
+  ════════════════════════════════════════ */
+  .purchase {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    max-width: 960px;
+    margin: 0 auto;
+    align-items: start;
+  }
+
+  .purchase__image-wrap {
+    overflow: hidden;
+  }
+
+  .purchase__image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    transition: transform 400ms ease;
+  }
+
+  .purchase__image-wrap:hover .purchase__image {
+    transform: scale(1.02);
+  }
+
+  .purchase__options { padding-top: 20px; }
+
+  .purchase__product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 36px;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+  }
+
+  .purchase__subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 17px;
+    color: var(--ash);
+    display: block;
+    margin-top: 8px;
+  }
+
+  .option-card {
+    border: 1px solid var(--chalk);
+    padding: 28px 32px;
+    margin-top: 28px;
+  }
+
+  .option-card__price {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 32px;
+    letter-spacing: 0.04em;
+  }
+
+  .option-card__price s {
+    font-size: 22px;
+    color: var(--ash);
+    text-decoration: line-through;
+    margin-left: 8px;
+  }
+
+  .option-card__desc {
+    font-size: 15px;
+    color: var(--ash);
+    margin-top: 8px;
+    line-height: 1.6;
+  }
+
+  .option-card__btn {
+    margin-top: 24px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .option-card__tag {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--noir);
+    color: var(--stone);
+    text-align: center;
+    padding: 8px 32px;
+    margin: -28px -32px 16px;
+  }
+
+  .guarantee {
+    max-width: 480px;
+    margin: 52px auto 0;
+    text-align: center;
+    font-size: 15px;
+    color: var(--ash);
+    line-height: 1.7;
+    border-top: 1px solid var(--chalk);
+    padding-top: 40px;
+  }
+
+  .option-card__shipping {
+    display: block;
+    text-align: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 14px;
+    color: var(--ash);
+    margin-top: 14px;
+    letter-spacing: 0.02em;
+  }
+
+  /* ════════════════════════════════════════
+     SECTION 12 — FAQ
+  ════════════════════════════════════════ */
+  .faq {
+    max-width: var(--head-max);
+    margin: 40px auto 0;
+  }
+
+  .faq__item { border-top: 1px solid var(--chalk); }
+  .faq__item:last-child { border-bottom: 1px solid var(--chalk); }
+
+  .faq__question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 28px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    cursor: pointer;
+    text-align: left;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 300;
+    font-size: 22px;
+    letter-spacing: 0.03em;
+    color: var(--noir);
+  }
+
+  .faq__question:focus-visible {
+    outline: 1px solid var(--noir);
+    outline-offset: 4px;
+  }
+
+  .faq__icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+    position: relative;
+    color: var(--ash);
+  }
+
+  .faq__icon::before,
+  .faq__icon::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .faq__icon::before { width: 12px; height: 1px; }
+  .faq__icon::after  { width: 1px; height: 12px; }
+
+  .faq__item[open] .faq__icon::after {
+    transform: translate(-50%, -50%) rotate(90deg);
+    opacity: 0;
+  }
+
+  .faq__answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    font-size: 16px;
+    color: var(--ash);
+    line-height: 1.75;
+  }
+
+  .faq__answer-inner {
+    padding-bottom: 28px;
+    max-width: 520px;
+  }
+
+  .faq__item[open] .faq__answer { max-height: 400px; }
+
+  /* ════════════════════════════════════════
+     SECTION 13 — FOOTER
+  ════════════════════════════════════════ */
+  .footer {
+    background: var(--noir);
+    color: var(--stone);
+    padding: 80px 40px 40px;
+  }
+
+  .footer__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 60px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .footer__wordmark {
+    font-family: 'Jost', sans-serif;
+    font-weight: 300;
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .footer__sub {
+    font-size: 14px;
+    color: rgba(245,243,239,0.45);
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+  }
+
+  .footer__nav {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer__nav a,
+  .footer__contact a {
+    color: rgba(245,243,239,0.65);
+    font-size: 14px;
+  }
+
+  .footer__nav a:hover,
+  .footer__contact a:hover { color: var(--stone); }
+
+  .footer__contact {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    font-size: 14px;
+    color: rgba(245,243,239,0.65);
+  }
+
+  .footer__bottom {
+    max-width: 960px;
+    margin: 60px auto 0;
+    padding-top: 28px;
+    border-top: 1px solid rgba(245,243,239,0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: rgba(245,243,239,0.35);
+    letter-spacing: 0.06em;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer__bottom a { color: inherit; }
+  .footer__bottom a:hover { color: var(--stone); }
+
+  /* ════════════════════════════════════════
+     RESPONSIVE — TABLET
+  ════════════════════════════════════════ */
+  @media (max-width: 1023px) {
+    .formula-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .testimonials { grid-template-columns: 1fr; }
+    .testimonial { padding: 32px 0 !important; border-right: none !important; border-bottom: 1px solid var(--chalk); }
+    .testimonial:last-child { border-bottom: none; }
+
+    .split-layout {
+      grid-template-columns: 1fr;
+      column-gap: 0;
+      row-gap: 32px;
+    }
+
+    .split-layout__meta h2 { font-size: clamp(26px, 3.5vw, 44px); }
+  }
+
+  /* ════════════════════════════════════════
+     RESPONSIVE — MOBILE
+  ════════════════════════════════════════ */
+  @media (max-width: 768px) {
+    :root { --section-gap: 80px; }
+
+    .section { padding: var(--section-gap) 24px; }
+
+    .hero {
+      min-height: 70vh;
+      grid-template-columns: 1fr;
+      padding: 100px 24px 60px;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .hero__image { aspect-ratio: 4 / 3; order: -1; }
+    .hero__headline { font-size: 38px; }
+    .hero__wordmark { left: 24px; }
+
+    .comparison-table { font-size: 15px; }
+    .comparison-table td { padding: 16px; }
+    .comparison-table td:first-child { white-space: normal; font-size: 17px; }
+
+    .formula-grid {
+      grid-template-columns: 1fr;
+      border-left: none;
+      border-top: none;
+    }
+
+    .formula-item {
+      border-left: none;
+      border-right: none;
+      padding: 24px 0;
+    }
+
+    .steps {
+      grid-template-columns: 1fr;
+      border-top: none;
+    }
+
+    .step {
+      border-top: 1px solid var(--chalk);
+      padding: 28px 0 !important;
+      border-right: none !important;
+    }
+
+    .purchase {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .purchase__image { aspect-ratio: 4 / 3; }
+
+    .footer__grid {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .footer__bottom {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════
+     SECTION 01 — HERO
+═══════════════════════════════════════ -->
+<section aria-label="Hero" style="position:relative;" class="fade-in">
+  <a href="#" class="hero__wordmark" aria-label="CYNÉ Laboratories home">CYNÉ LABORATORIES</a>
+  <div class="hero">
+    <div class="hero__content">
+      <h1 class="hero__headline"><span style="display:block;">The lines aren't from time.</span><span style="display:block;">They're from a signal your skin stopped sending.</span></h1>
+      <p class="hero__subline">A hexapeptide developed in neurology, made into a serum for skin that has heard enough promises.</p>
+      <p class="hero__anchor">Made considered, in Northern Europe.</p>
+      <div class="btn-group" style="justify-content:flex-start;">
+        <a href="#mechanism" class="btn btn--primary">Read the mechanism</a>
+        <a href="#order" class="btn btn--secondary">Shop the serum — €78</a>
+      </div>
+    </div>
+    <div class="purchase__image-wrap hero__image-wrap" style="width:100%;">
+      <div class="img-placeholder hero__image" role="img" aria-label="Product photograph">
+        <span class="img-placeholder__text">Product photography to be added.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 02 — THE PROBLEM
+═══════════════════════════════════════ -->
+<section class="section fade-in" aria-labelledby="s02-heading">
+  <div class="centered">
+    <span class="label">01 / Mechanism</span>
+    <h2 id="s02-heading" style="font-size:clamp(28px,3.5vw,48px); margin-top:20px; max-width:var(--head-max); margin-left:auto; margin-right:auto;">You have not aged. Something specific has happened.</h2>
+  </div>
+  <div class="body-col" style="margin-top:36px;">
+    <p>The lines on a face at fifty are not a record of years. They are a record of motion — the same expression made tens of thousands of times, the same muscle contracting in the same direction, decade after decade. After forty, the skin loses the ability to interrupt that signal. The contractions deepen. The lines settle.</p>
+  </div>
+  <p class="pull-quote"><em>This is biology. It is not your fault, and it is not random.</em></p>
+  <div class="body-col">
+    <p>Understanding the mechanism changes what counts as a solution. If the problem is a signal that stopped, the answer is not a cream that resurfaces. It is something that addresses the signal itself.</p>
+  </div>
+</section>
+
+<div class="interlude">
+  <p><em>This was the question we started with. Not how to look younger, but how to address the actual mechanism of expression lines, without harm.</em></p>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SECTION 03 — WHY IT DIDN'T WORK
+═══════════════════════════════════════ -->
+<section class="section fade-in" aria-labelledby="s03-heading">
+  <div class="centered">
+    <span class="label">02 / What you've tried</span>
+    <h2 id="s03-heading" style="font-size:clamp(26px,3vw,44px); margin-top:20px; max-width:var(--head-max); margin-left:auto; margin-right:auto;">The failure was not yours. It was the mechanism.</h2>
+  </div>
+  <div style="overflow-x:auto;">
+    <table class="comparison-table" role="table">
+      <thead>
+        <tr>
+          <th scope="col">What you've used</th>
+          <th scope="col">Why it didn't address this</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Retinol</td>
+          <td>Forces surface cell turnover. Does not reach the muscle contractions underneath.</td>
+        </tr>
+        <tr>
+          <td>Vitamin C</td>
+          <td>Antioxidant. Brightens. Does not interrupt the signal that carves expression lines.</td>
+        </tr>
+        <tr>
+          <td>Collagen creams</td>
+          <td>The molecule is too large to penetrate. It rests on the surface and washes off.</td>
+        </tr>
+        <tr>
+          <td>Hyaluronic acid alone</td>
+          <td>Hydrates. Does not address contraction. Necessary, but not sufficient.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="closing-line">None of these are wrong. They are simply working at the wrong level for this specific problem.</p>
+</section>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════
+     SECTION 04 — THE MECHANISM (split layout)
+═══════════════════════════════════════ -->
+<section class="section fade-in" id="mechanism" aria-labelledby="s04-heading">
+  <div class="split-layout">
+    <div class="split-layout__meta">
+      <span class="label">03 / How it works</span>
+      <h2 id="s04-heading">A peptide borrowed from neurology, not from a beauty laboratory.</h2>
+    </div>
+    <div class="split-layout__body">
+      <p>Acetyl Hexapeptide-8 was developed in clinical neurology, originally studied for its ability to interrupt facial muscle spasms, used alongside Botox in medical contexts. It works by mimicking SNAP-25, a protein the nervous system uses to fire muscle contractions. When the peptide is present, the signal softens. The muscle relaxes. The skin above it is no longer being pulled into the same fold ten thousand times a day.</p>
+      <p class="pull-quote" style="font-size:21px; margin:32px 0;"><em>It does not freeze. It does not paralyse. It whispers to the muscle, and the muscle answers more quietly.</em></p>
+      <p>This is the difference between treating the surface of a problem and treating its source. Hydroxyproline supports the collagen scaffolding beneath. The peptide softens the signal above. Together they address what retinol and antioxidants cannot reach: the reason the line formed in the first place.</p>
+      <p style="margin-top:28px;"><a href="#formula" style="font-size:14px; color:var(--ash); letter-spacing:0.1em; text-transform:uppercase; font-family:'Jost',sans-serif;">Full ingredient breakdown below →</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 05 — THE FORMULA
+═══════════════════════════════════════ -->
+<section class="section section--linen fade-in" id="formula" aria-labelledby="s05-heading">
+  <div class="centered">
+    <span class="label">04 / Formula</span>
+    <h2 id="s05-heading" style="font-size:clamp(26px,3vw,44px); margin-top:20px;">Nine ingredients. Each one earns its place.</h2>
+  </div>
+  <div class="formula-grid">
+    <div class="formula-item">
+      <span class="formula-item__name">Hydroxyproline Peptide</span>
+      <span class="formula-item__desc">Supports the collagen scaffolding that holds skin firm.</span>
+    </div>
+    <div class="formula-item">
+      <span class="formula-item__name">Acetyl Hexapeptide-8</span>
+      <span class="formula-item__desc">Softens the muscle signal that carves expression lines.</span>
+    </div>
+    <div class="formula-item">
+      <span class="formula-item__name">Phytosterols</span>
+      <span class="formula-item__desc">Restores the skin barrier. Reduces sensitivity over time.</span>
+    </div>
+    <div class="formula-item">
+      <span class="formula-item__name">Hyaluronic Acid</span>
+      <span class="formula-item__desc">Holds water at the surface. Skin reads as rested, not tight.</span>
+    </div>
+    <div class="formula-item">
+      <span class="formula-item__name">Sodium PCA</span>
+      <span class="formula-item__desc">Pulls moisture from the air into the skin. Naturally present in young skin, less so over time.</span>
+    </div>
+    <div class="formula-item">
+      <span class="formula-item__name">Aloe Barbadensis Leaf Juice</span>
+      <span class="formula-item__desc">Calms reactivity. The base of the formula.</span>
+    </div>
+    <div class="formula-item">
+      <span class="formula-item__name">Ginkgo Biloba Leaf Extract</span>
+      <span class="formula-item__desc">Antioxidant protection against the small daily damage that compounds.</span>
+    </div>
+    <div class="formula-item">
+      <span class="formula-item__name">Blueberry Seed Oil</span>
+      <span class="formula-item__desc">Lipid repair. Polyphenols. Cold-pressed.</span>
+    </div>
+    <div class="formula-item">
+      <span class="formula-item__name">Strawberry Seed Oil</span>
+      <span class="formula-item__desc">Vitamin E. Restorative. A Nordic ingredient, not an exotic one.</span>
+    </div>
+  </div>
+  <p class="closing-line" style="margin-top:40px;">Nothing in the formula is here for marketing. Nothing is here that does not have a function.</p>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 06 — HOW TO USE
+═══════════════════════════════════════ -->
+<section class="section fade-in" aria-labelledby="s06-heading">
+  <div class="centered">
+    <span class="label">05 / Use</span>
+    <h2 id="s06-heading" style="font-size:clamp(26px,3vw,44px); margin-top:20px;">Two drops. Morning and evening.</h2>
+  </div>
+  <div class="container">
+    <div class="steps">
+      <div class="step">
+        <span class="step__number">01</span>
+        <p class="step__text">On clean skin. Two to three drops onto the fingertips.</p>
+      </div>
+      <div class="step">
+        <span class="step__number">02</span>
+        <p class="step__text">Press gently into the face and neck. Do not rub. Allow ten seconds to absorb.</p>
+      </div>
+      <div class="step">
+        <span class="step__number">03</span>
+        <p class="step__text">Continue with your moisturiser, or do not. The serum is complete on its own.</p>
+      </div>
+    </div>
+  </div>
+  <p class="closing-line" style="margin-top:36px;">No layering. No timing rules. No phase to wait through.</p>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 07 — SAFETY
+═══════════════════════════════════════ -->
+<section class="section fade-in" aria-labelledby="s07-heading">
+  <div class="centered">
+    <span class="label">06 / Sensitivity</span>
+    <h2 id="s07-heading" style="font-size:clamp(26px,3vw,44px); margin-top:20px; max-width:var(--head-max); margin-left:auto; margin-right:auto;">Made for skin that has heard enough promises.</h2>
+  </div>
+  <div class="body-col" style="margin-top:36px;">
+    <p>If you have tried retinol and stopped. If you have spent a winter peeling, or watched a serum make your skin redder than the problem it was supposed to solve. This formula was made with you in mind. The mechanism is not aggressive. It does not force the skin into a phase. It does not require adaptation.</p>
+  </div>
+  <ul class="no-list" role="list">
+    <li>No retinol</li>
+    <li>No acids</li>
+    <li>No fragrance</li>
+    <li>No essential oils</li>
+  </ul>
+  <div class="body-col" style="margin-top:32px;">
+    <p>The formula has been dermatologically tested for sensitive skin tolerance. Suitable for daily use on skin that does not forgive easily.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 08 — WHAT TO EXPECT (split layout)
+═══════════════════════════════════════ -->
+<section class="section section--linen fade-in" aria-labelledby="s08-heading">
+  <div class="split-layout">
+    <div class="split-layout__meta">
+      <span class="label">07 / Timeline</span>
+      <h2 id="s08-heading">Not younger. Just rested.</h2>
+    </div>
+    <div class="split-layout__body">
+      <div class="timeline">
+        <div class="timeline__item">
+          <span class="timeline__period">Week one to three</span>
+          <p>Skin appears more hydrated. Surface texture softens. Most people describe this as looking less tired rather than looking different.</p>
+        </div>
+        <div class="timeline__item">
+          <span class="timeline__period">Week four to six</span>
+          <p>Expression lines begin to relax, particularly the forehead and the lines around the eyes. The change is gradual. People often notice it before you do.</p>
+        </div>
+        <div class="timeline__item">
+          <span class="timeline__period">Week eight onward</span>
+          <p>The result settles into something that no longer feels like a result. It feels like how your skin is now.</p>
+        </div>
+      </div>
+      <p class="pull-quote" style="font-size:21px; margin:40px 0 0; text-align:left;"><em>The compliment you receive is rarely about your skin. It is usually about whether you have been sleeping well.</em></p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 09 — TESTIMONIALS
+═══════════════════════════════════════ -->
+<section class="section fade-in" aria-labelledby="s09-heading">
+  <div class="centered">
+    <span class="label">08 / In use</span>
+    <h2 id="s09-heading" class="testimonials__heading">From women who use it daily.</h2>
+    <p class="testimonials__note">Unsolicited responses from CYNÉ customers.</p>
+  </div>
+  <div class="testimonials">
+    <div class="testimonial">
+      <span class="testimonial__quote">"My husband asked if I'd been sleeping better. I hadn't. I'd just stopped looking tired."</span>
+      <span class="testimonial__attr">— Karin, 54. Oslo.</span>
+      <span class="testimonial__timing">After eight weeks of use.</span>
+    </div>
+    <div class="testimonial">
+      <span class="testimonial__quote">"I was terrified to try anything active again after retinol. The first morning I used this I kept waiting for the sting. It never came."</span>
+      <span class="testimonial__attr">— Marika, 49. Helsinki.</span>
+      <span class="testimonial__timing">After three weeks of use.</span>
+    </div>
+    <div class="testimonial">
+      <span class="testimonial__quote">"People at work started complimenting my skin. They couldn't say what was different. That was exactly what I wanted."</span>
+      <span class="testimonial__attr">— Birgit, 61. Gothenburg.</span>
+      <span class="testimonial__timing">After twelve weeks of use.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 09b — FOUNDER
+═══════════════════════════════════════ -->
+<section class="section fade-in" aria-labelledby="s09b-heading">
+  <div class="split-layout">
+    <div class="split-layout__meta">
+      <span class="label">09 / Founder</span>
+      <h2 id="s09b-heading">Behind the formula.</h2>
+    </div>
+    <div class="split-layout__body">
+      <div class="founder__portrait img-placeholder" role="img" aria-label="Founder portrait">
+        <span class="img-placeholder__text">Founder portrait to be added.</span>
+      </div>
+      <p>I started CYNÉ after two winters of watching my own skin react to every active I tried. Retinol burned. Acids stung. Most peptide serums were marketing dressed as science.</p>
+      <p>So I worked with a Stockholm chemist to build the one I actually wanted to use. Considered, not invented. Made for skin that has heard enough promises.</p>
+      <p class="founder__signature">— [Founder name], Founder of CYNÉ Laboratories.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 10 — OUR PERSPECTIVE (split layout)
+═══════════════════════════════════════ -->
+<section class="section fade-in" aria-labelledby="s10-heading">
+  <div class="split-layout">
+    <div class="split-layout__meta">
+      <span class="label">10 / Our position</span>
+      <h2 id="s10-heading">This is not anti-aging. It is something else.</h2>
+    </div>
+    <div class="split-layout__body">
+      <p>We did not build this for the woman who wants to look ten years younger. We built it for the woman who feels exactly herself — capable, present, alive — and wants her face to reflect that without performance, without dramatic transformation, without explanation.</p>
+      <p>Caring for your skin is not vanity. It is the same act as eating well, sleeping enough, taking your body seriously. It is maintenance. It is private. And it is yours.</p>
+      <p>At €78 for thirty millilitres, this is approximately two euros and sixty cents a day. The cost of half a coffee.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 11 — PURCHASE
+═══════════════════════════════════════ -->
+<section class="section section--linen fade-in" id="order" aria-labelledby="s11-heading">
+  <div class="centered" style="margin-bottom:60px;">
+    <span class="label">11 / Order</span>
+  </div>
+  <div class="purchase">
+    <div class="purchase__image-wrap">
+      <div class="img-placeholder purchase__image" role="img" aria-label="Hexapeptide Renewal Serum">
+        <span class="img-placeholder__text">Product photography to be added.</span>
+      </div>
+    </div>
+    <div class="purchase__options">
+      <h2 id="s11-heading" class="purchase__product-name">Hexapeptide Renewal Serum</h2>
+      <span class="purchase__subtitle">Expression Renewal Complex · 30 ml</span>
+
+      <div class="option-card">
+        <div class="option-card__price">€78</div>
+        <p class="option-card__desc">One bottle. Approximately six weeks of daily use.</p>
+        <a href="#" class="btn btn--secondary option-card__btn">Order one bottle</a>
+        <span class="option-card__shipping">Complimentary delivery across Europe.</span>
+      </div>
+
+      <div class="option-card" style="border-color:var(--noir); overflow:hidden;">
+        <span class="option-card__tag">Most ordered.</span>
+        <div class="option-card__price">€138 <s>€156</s></div>
+        <p class="option-card__desc">Two bottles. Approximately twelve weeks of daily use — the duration most people need to see the full result.</p>
+        <a href="#" class="btn btn--primary option-card__btn">Order two bottles</a>
+        <span class="option-card__shipping">Complimentary delivery across Europe.</span>
+      </div>
+    </div>
+  </div>
+  <div class="guarantee">
+    <p>Use the entire bottle. If you do not see a change, return it, full or empty, and we will refund the full amount. Sixty days.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ═══════════════════════════════════════
+     SECTION 12 — FAQ
+═══════════════════════════════════════ -->
+<section class="section fade-in" aria-labelledby="s12-heading">
+  <div class="centered">
+    <span class="label">12 / Questions</span>
+    <h2 id="s12-heading" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Frequently asked questions</h2>
+  </div>
+  <div class="faq" role="list">
+
+    <div class="faq__item" role="listitem">
+      <button class="faq__question" aria-expanded="false" aria-controls="faq-a1" id="faq-q1">
+        How is this different from other peptide serums?
+        <span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__answer" id="faq-a1" role="region" aria-labelledby="faq-q1">
+        <div class="faq__answer-inner">Most "peptide serums" use signal peptides at very low concentrations to support collagen. CYNÉ leads with Acetyl Hexapeptide-8, a neuromodulating peptide originally developed in clinical neurology. The mechanism is different, and so is the result.</div>
+      </div>
+    </div>
+
+    <div class="faq__item" role="listitem">
+      <button class="faq__question" aria-expanded="false" aria-controls="faq-a2" id="faq-q2">
+        Can I use this with retinol or other actives?
+        <span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__answer" id="faq-a2" role="region" aria-labelledby="faq-q2">
+        <div class="faq__answer-inner">You can. The formula does not conflict with anything. But most people who switch to CYNÉ find they no longer want or need other actives.</div>
+      </div>
+    </div>
+
+    <div class="faq__item" role="listitem">
+      <button class="faq__question" aria-expanded="false" aria-controls="faq-a3" id="faq-q3">
+        How long until I see results?
+        <span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__answer" id="faq-a3" role="region" aria-labelledby="faq-q3">
+        <div class="faq__answer-inner">Surface hydration in the first week. Visible softening of expression lines from week four onward. Most people see the full effect by week eight.</div>
+      </div>
+    </div>
+
+    <div class="faq__item" role="listitem">
+      <button class="faq__question" aria-expanded="false" aria-controls="faq-a4" id="faq-q4">
+        Will it freeze my face or look unnatural?
+        <span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__answer" id="faq-a4" role="region" aria-labelledby="faq-q4">
+        <div class="faq__answer-inner">No. The peptide softens muscle signalling. It does not freeze, paralyse, or eliminate movement. The result is more rested skin, not a flat expression.</div>
+      </div>
+    </div>
+
+    <div class="faq__item" role="listitem">
+      <button class="faq__question" aria-expanded="false" aria-controls="faq-a5" id="faq-q5">
+        Is this safe for sensitive skin?
+        <span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__answer" id="faq-a5" role="region" aria-labelledby="faq-q5">
+        <div class="faq__answer-inner">Yes. The formula contains no retinol, no acids, no fragrance, no essential oils. It was specifically formulated for skin that reacts to most active products.</div>
+      </div>
+    </div>
+
+    <div class="faq__item" role="listitem">
+      <button class="faq__question" aria-expanded="false" aria-controls="faq-a6" id="faq-q6">
+        What if it doesn't work for me?
+        <span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__answer" id="faq-a6" role="region" aria-labelledby="faq-q6">
+        <div class="faq__answer-inner">Email us within sixty days. Return the bottle, full or empty, and we will refund the full amount. One refund per customer. No questions, no form required.</div>
+      </div>
+    </div>
+
+    <div class="faq__item" role="listitem">
+      <button class="faq__question" aria-expanded="false" aria-controls="faq-a7" id="faq-q7">
+        Where is it made?
+        <span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__answer" id="faq-a7" role="region" aria-labelledby="faq-q7">
+        <div class="faq__answer-inner">The formula is produced in Northern Europe by a COSMOS Natural certified manufacturer. The peptide is sourced from a clinical-grade supplier.</div>
+      </div>
+    </div>
+
+    <div class="faq__item" role="listitem">
+      <button class="faq__question" aria-expanded="false" aria-controls="faq-a8" id="faq-q8">
+        Why is it €78?
+        <span class="faq__icon" aria-hidden="true"></span>
+      </button>
+      <div class="faq__answer" id="faq-a8" role="region" aria-labelledby="faq-q8">
+        <div class="faq__answer-inner">Acetyl Hexapeptide-8 is one of the more expensive cosmetic peptides on the market. The formula uses it at a concentration that does meaningful work, rather than the trace amounts that allow other brands to list it on the label.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════
+     SECTION 13 — FOOTER
+═══════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="footer__grid">
+    <div>
+      <div class="footer__wordmark">CYNÉ LABORATORIES</div>
+      <span class="footer__sub">Made in Northern Europe.</span>
+    </div>
+    <nav aria-label="Footer navigation">
+      <ul class="footer__nav">
+        <li><a href="#order">The serum</a></li>
+        <li><a href="#mechanism">The mechanism</a></li>
+        <li><a href="mailto:hello@cynelab.com">Contact</a></li>
+        <li><a href="#">Returns and guarantee</a></li>
+      </ul>
+    </nav>
+    <div class="footer__contact">
+      <a href="mailto:hello@cynelab.com">hello@cynelab.com</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="footer__bottom">
+    <span>© CYNÉ Laboratories 2026</span>
+    <span><a href="#">Terms</a> · <a href="#">Privacy</a> · <a href="#">Imprint</a></span>
+  </div>
+</footer>
+
+<script>
+  /* FAQ accordion */
+  document.querySelectorAll('.faq__question').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item = this.closest('.faq__item');
+      var isOpen = item.hasAttribute('open');
+      document.querySelectorAll('.faq__item[open]').forEach(function(el) {
+        el.removeAttribute('open');
+        el.querySelector('.faq__question').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.setAttribute('open', '');
+        this.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  /* Scroll fade-in */
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.fade-in').forEach(function(el) {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
